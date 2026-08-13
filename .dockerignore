@@ -1,0 +1,31 @@
+# configurations
+.idea
+.vscode
+.zed
+.github
+AGENTS.md
+CLAUDE.md
+.env
+.env.*
+*.key
+*.pem
+*.p12
+
+# crawlee and apify storage folders
+apify_storage
+crawlee_storage
+storage
+
+# installed files
+node_modules
+
+# git folder
+.git
+
+# dist folder
+dist
+
+# development-only files
+test
+*.log
+tsconfig.tsbuildinfo

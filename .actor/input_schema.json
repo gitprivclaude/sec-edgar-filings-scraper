@@ -1,0 +1,67 @@
+{
+    "title": "SEC EDGAR filing search input",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "searchQuery": {
+            "title": "Full-text search",
+            "type": "string",
+            "description": "Phrase searched in the contents of SEC EDGAR filings, for example \"artificial intelligence\". This field drives full-text search mode, which runs only while companies is empty. If you set companies, the Actor switches to company mode and ignores searchQuery. Supply either searchQuery or companies.",
+            "default": "",
+            "prefill": "artificial intelligence",
+            "editor": "textfield"
+        },
+        "forms": {
+            "title": "SEC form types",
+            "type": "array",
+            "description": "SEC form types to keep, for example [\"8-K\", \"10-K\", \"10-Q\", \"S-1\"]. An empty list returns all form types and is the default. Applies to full-text search mode and company mode alike.",
+            "items": { "type": "string" },
+            "uniqueItems": true,
+            "editor": "stringList",
+            "default": [],
+            "prefill": ["8-K"]
+        },
+        "startDate": {
+            "title": "Start date",
+            "type": "string",
+            "description": "Earliest filing date to include, written as YYYY-MM-DD, for example 2026-01-31. Leave empty for no lower bound. Relative wording such as \"last week\" is rejected.",
+            "default": "",
+            "pattern": "^$|^\\d{4}-\\d{2}-\\d{2}$",
+            "editor": "textfield"
+        },
+        "endDate": {
+            "title": "End date",
+            "type": "string",
+            "description": "Latest filing date to include, written as YYYY-MM-DD, for example 2026-06-30. Leave empty for no upper bound. Relative wording such as \"today\" is rejected.",
+            "default": "",
+            "pattern": "^$|^\\d{4}-\\d{2}-\\d{2}$",
+            "editor": "textfield"
+        },
+        "companies": {
+            "title": "Companies",
+            "type": "array",
+            "description": "Ticker symbols or ten-digit CIKs, for example [\"NVDA\", \"0000320193\"]. Filling this switches the Actor to company mode: it returns the most recent filings of these companies and ignores searchQuery. Leave it empty to run full-text search mode instead. Supply either searchQuery or companies.",
+            "items": { "type": "string" },
+            "uniqueItems": true,
+            "editor": "stringList",
+            "default": [],
+            "prefill": []
+        },
+        "userAgentContact": {
+            "title": "SEC User-Agent contact",
+            "type": "string",
+            "description": "Optional organization name and contact address for the SEC User-Agent header.",
+            "editor": "textfield",
+            "isSecret": true
+        },
+        "maxItems": {
+            "title": "Maximum filings",
+            "type": "integer",
+            "description": "Maximum number of filings saved to the dataset. AI agents should ask for a small number such as 25, because each result item is billed and long result lists do not fit a chat context. Console and API users can raise it up to 10000.",
+            "default": 100,
+            "minimum": 1,
+            "maximum": 10000
+        }
+    },
+    "required": []
+}

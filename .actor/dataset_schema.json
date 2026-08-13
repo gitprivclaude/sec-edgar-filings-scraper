@@ -1,0 +1,58 @@
+{
+    "actorSpecification": 1,
+    "fields": {
+        "type": "object",
+        "properties": {
+            "accessionNumber": { "type": "string" },
+            "cik": { "type": "string" },
+            "companyName": { "type": ["string", "null"] },
+            "tickers": { "type": "array", "items": { "type": "string" } },
+            "formType": { "type": ["string", "null"] },
+            "filedAt": { "type": ["string", "null"] },
+            "periodEnding": { "type": ["string", "null"] },
+            "items": { "type": "array", "items": { "type": "string" } },
+            "fileType": { "type": ["string", "null"] },
+            "fileDescription": { "type": ["string", "null"] },
+            "sicCode": { "type": ["string", "null"] },
+            "filingIndexUrl": { "type": "string" },
+            "filingUrl": { "type": ["string", "null"] },
+            "query": { "type": "string" },
+            "scrapedAt": { "type": "string", "format": "date-time" }
+        },
+        "required": ["accessionNumber", "cik", "tickers", "items", "filingIndexUrl", "query", "scrapedAt"]
+    },
+    "views": {
+        "overview": {
+            "title": "SEC EDGAR filings",
+            "transformation": {
+                "fields": [
+                    "accessionNumber",
+                    "companyName",
+                    "tickers",
+                    "formType",
+                    "filedAt",
+                    "periodEnding",
+                    "items",
+                    "sicCode",
+                    "filingUrl",
+                    "filingIndexUrl"
+                ]
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "accessionNumber": { "label": "Accession number", "format": "text" },
+                    "companyName": { "label": "Company", "format": "text" },
+                    "tickers": { "label": "Tickers", "format": "array" },
+                    "formType": { "label": "Form", "format": "text" },
+                    "filedAt": { "label": "Filed", "format": "date" },
+                    "periodEnding": { "label": "Period ending", "format": "date" },
+                    "items": { "label": "Items", "format": "array" },
+                    "sicCode": { "label": "SIC", "format": "text" },
+                    "filingUrl": { "label": "Filing", "format": "link" },
+                    "filingIndexUrl": { "label": "Filing index", "format": "link" }
+                }
+            }
+        }
+    }
+}

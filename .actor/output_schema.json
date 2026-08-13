@@ -1,0 +1,11 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Output of SEC EDGAR Filings Scraper",
+    "properties": {
+        "dataset": {
+            "type": "string",
+            "title": "SEC EDGAR filings",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        }
+    }
+}
